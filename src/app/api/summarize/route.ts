@@ -4,8 +4,6 @@ import { zodTextFormat } from "openai/helpers/zod";
 import { issueSummarySchema } from "@/lib/summary";
 import { isIssueSummaryInput } from "@/lib/summary";
 
-const openaiClient = new OpenAI();
-
 export async function POST(request: Request) {
 
     let issueInput: unknown;
@@ -33,6 +31,7 @@ export async function POST(request: Request) {
     let response;
 
     try {
+        const openaiClient = new OpenAI();
         response = await openaiClient.responses.parse({
             model: "gpt-6-luna",
             instructions: `You are IssuePilot, a helpful mentor for developers considering a contribution to an open GitHub issue.
